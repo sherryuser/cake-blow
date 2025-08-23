@@ -34,29 +34,84 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function saveCandlesToURL() {
+    // Compress candle data more efficiently
     const candleData = candles.map(candle => {
-      return {
-        left: parseInt(candle.style.left),
-        top: parseInt(candle.style.top),
-        out: candle.classList.contains("out")
-      };
+      const left = Math.round(parseInt(candle.style.left));
+      const top = Math.round(parseInt(candle.style.top));
+      const out = candle.classList.contains("out") ? 1 : 0;
+      // Pack into a single number: left(10 bits) + top(10 bits) + out(1 bit) = 21 bits max
+      return (left << 11) | (top << 1) | out;
     });
     
-    const encoded = btoa(JSON.stringify(candleData));
+    // Convert to base36 for shorter representation
+    const compactData = candleData.map(num => num.toString(36)).join(',');
+    
     const url = new URL(window.location);
-    url.searchParams.set('candles', encoded);
+    if (candles.length === 0) {
+      url.searchParams.delete('c');
+    } else {
+      url.searchParams.set('c', compactData);
+    }
     window.history.replaceState({}, '', url);
   }
 
   function loadCandlesFromURL() {
     const params = new URLSearchParams(window.location.search);
-    const candleData = params.get('candles');
     
-    if (candleData) {
+    // Check for new compact format (d parameter)
+    const compactData = params.get('d');
+    if (compactData) {
       try {
-        const decoded = JSON.parse(atob(candleData));
-        decoded.forEach(candleInfo => {
-          addCandle(candleInfo.left, candleInfo.top, candleInfo.out);
+        // Split the string into chunks of varying lengths (base36 numbers)
+        const numbers = [];
+        let i = 0;
+        while (i < compactData.length) {
+          // Try different lengths to find valid base36 numbers
+          let found = false;
+          for (let len = 1; len <= 6; len++) {
+            if (i + len <= compactData.length) {
+              const chunk = compactData.substring(i, i + len);
+              const num = parseInt(chunk, 36);
+              if (!isNaN(num) && num > 0) {
+                // Validate that this could be a valid candle position
+                const left = (num >> 11) & 0x3FF;
+                const top = (num >> 1) & 0x3FF;
+                if (left < 1024 && top < 1024) {
+                  numbers.push(num);
+                  i += len;
+                  found = true;
+                  break;
+                }
+              }
+            }
+          }
+          if (!found) {
+            i++; // Skip invalid character
+          }
+        }
+        
+        numbers.forEach(num => {
+          const out = num & 1;
+          const top = (num >> 1) & 0x3FF;
+          const left = (num >> 11) & 0x3FF;
+          addCandle(left, top, out === 1);
+        });
+        return;
+      } catch (error) {
+        console.log('Error loading compact candles from URL:', error);
+      }
+    }
+    
+    // Fallback to old comma-separated format
+    const oldCompactData = params.get('c');
+    if (oldCompactData) {
+      try {
+        const compactNumbers = oldCompactData.split(',').map(str => parseInt(str, 36));
+        compactNumbers.forEach(num => {
+          const out = num & 1;
+          const top = (num >> 1) & 0x3FF;
+          const left = (num >> 11) & 0x3FF;
+          addCandle(left, top, out === 1);
         });
       } catch (error) {
         console.log('Error loading candles from URL:', error);
@@ -70,18 +125,40 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // Global functions for button clicks
   window.copyShareLink = function() {
-    saveCandlesToURL();
-    navigator.clipboard.writeText(window.location.href).then(() => {
-      alert('Shareable link copied to clipboard!');
+    const candleData = candles.map(candle => {
+      const left = Math.round(parseInt(candle.style.left));
+      const top = Math.round(parseInt(candle.style.top));
+      const out = candle.classList.contains("out") ? 1 : 0;
+      // Pack into a single number: left(10 bits) + top(10 bits) + out(1 bit)
+      return (left << 11) | (top << 1) | out;
+    });
+    
+    // Convert to base36 and compress further
+    const compactData = candleData.map(num => num.toString(36)).join('');
+    
+    // Create short URL
+    const shortUrl = `${window.location.origin}${window.location.pathname}?d=${compactData}`;
+    
+    const button = document.querySelector('.share-link');
+    const originalText = button.textContent;
+    
+    navigator.clipboard.writeText(shortUrl).then(() => {
+      button.textContent = '✅ Copied!';
+      setTimeout(() => {
+        button.textContent = originalText;
+      }, 2000);
     }).catch(() => {
       // Fallback for browsers that don't support clipboard API
       const textArea = document.createElement('textarea');
-      textArea.value = window.location.href;
+      textArea.value = shortUrl;
       document.body.appendChild(textArea);
       textArea.select();
       document.execCommand('copy');
       document.body.removeChild(textArea);
-      alert('Shareable link copied to clipboard!');
+      button.textContent = '✅ Copied!';
+      setTimeout(() => {
+        button.textContent = originalText;
+      }, 2000);
     });
   };
 
@@ -92,7 +169,7 @@ document.addEventListener("DOMContentLoaded", function () {
     
     // Clear URL parameters
     const url = new URL(window.location);
-    url.searchParams.delete('candles');
+    url.searchParams.delete('c');
     window.history.replaceState({}, '', url);
   };
 
