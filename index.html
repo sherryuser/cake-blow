@@ -12,9 +12,14 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prefixfree/1.0.7/prefixfree.min.js"></script>
   </head>
   <body>
+    <body>
     <div class="instructions">
-      Click on the cake to add candles, then share the link!
+      Click on the cake to add candles,then share the link!
     </div>
+    
+    <div class="text-input-section">
+    <textarea id="cakeText" class="text-input" placeholder="Add a Birthday Wish ..." maxlength="100"></textarea>
+     </div>
     
     <div class="controls">
       <button class="share-link" onclick="copyShareLink()">📋 Copy Shareable Link</button>
@@ -35,6 +40,8 @@
       <div class="drip drip2"></div>
       <div class="drip drip3"></div>
     </div>
+
+    <div id="cakeDisplayText" class="cake-text"></div>
 
     <script src="script.js"></script>
   </body>
