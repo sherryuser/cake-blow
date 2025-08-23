@@ -62,39 +62,16 @@ document.addEventListener("DOMContentLoaded", function () {
     const compactData = params.get('d');
     if (compactData) {
       try {
-        // Split the string into chunks of varying lengths (base36 numbers)
-        const numbers = [];
-        let i = 0;
-        while (i < compactData.length) {
-          // Try different lengths to find valid base36 numbers
-          let found = false;
-          for (let len = 1; len <= 6; len++) {
-            if (i + len <= compactData.length) {
-              const chunk = compactData.substring(i, i + len);
-              const num = parseInt(chunk, 36);
-              if (!isNaN(num) && num > 0) {
-                // Validate that this could be a valid candle position
-                const left = (num >> 11) & 0x3FF;
-                const top = (num >> 1) & 0x3FF;
-                if (left < 1024 && top < 1024) {
-                  numbers.push(num);
-                  i += len;
-                  found = true;
-                  break;
-                }
-              }
-            }
-          }
-          if (!found) {
-            i++; // Skip invalid character
-          }
-        }
+        // Split by dots and convert each part from base36
+        const numbers = compactData.split('.').map(str => parseInt(str, 36));
         
         numbers.forEach(num => {
-          const out = num & 1;
-          const top = (num >> 1) & 0x3FF;
-          const left = (num >> 11) & 0x3FF;
-          addCandle(left, top, out === 1);
+          if (!isNaN(num) && num > 0) {
+            const out = num & 1;
+            const top = (num >> 1) & 0x3FF;
+            const left = (num >> 11) & 0x3FF;
+            addCandle(left, top, out === 1);
+          }
         });
         return;
       } catch (error) {
@@ -133,8 +110,8 @@ document.addEventListener("DOMContentLoaded", function () {
       return (left << 11) | (top << 1) | out;
     });
     
-    // Convert to base36 and compress further
-    const compactData = candleData.map(num => num.toString(36)).join('');
+    // Convert to base36 with dots as separators for reliability
+    const compactData = candleData.map(num => num.toString(36)).join('.');
     
     // Create short URL
     const shortUrl = `${window.location.origin}${window.location.pathname}?d=${compactData}`;
