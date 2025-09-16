@@ -11,7 +11,12 @@ document.addEventListener("DOMContentLoaded", function () {
       (candle) => !candle.classList.contains("out")
     ).length;
     candleCountDisplay.textContent = activeCandles;
+    if (activeCandles === 0) {
+      launchBalloons(30);
+    }
   }
+
+  addCandle(125, 15);
 
   function addCandle(left, top) {
     const candle = document.createElement("div");
@@ -46,7 +51,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     let average = sum / bufferLength;
 
-    return average > 40; //
+    return average > 120;
   }
 
   function blowOutCandles() {
@@ -65,6 +70,34 @@ document.addEventListener("DOMContentLoaded", function () {
       updateCandleCount();
     }
   }
+
+  function launchBalloons(count = 20) {
+    const colors = ["red", "blue", "green", "yellow", "pink", "orange", "purple"];
+    const balloonContainer = document.createElement("div");
+    balloonContainer.classList.add("balloon-container");
+    document.body.appendChild(balloonContainer);
+
+    setInterval(() => {
+      const balloon = document.createElement("div");
+      balloon.classList.add("balloon");
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      balloon.style.backgroundColor = color;
+      balloon.style.left = Math.random() * 100 + "vw";
+      balloon.style.bottom = "-100px";
+      const duration = 5 + Math.random() * 5;
+      balloon.style.setProperty("--duration", duration + "s");
+      const drift = (Math.random() * 100 - 50) + "px"; // از -50px تا +50px
+      balloon.style.setProperty("--drift", drift);
+      const string = document.createElement("div");
+      string.classList.add("string");
+      balloon.appendChild(string);
+      balloonContainer.appendChild(balloon);
+      balloon.addEventListener("animationend", () => {
+        balloon.remove();
+      });
+    }, 500);
+  }
+
 
   if (navigator.mediaDevices.getUserMedia) {
     navigator.mediaDevices
