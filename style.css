@@ -192,9 +192,9 @@ body {
   bottom: 0;
   width: 100%;
   height: 100%;
-  overflow: hidden; /* از صفحه نزنه بیرون */
+  overflow: hidden;
   pointer-events: none;
-  z-index: 9999; /* میذاره بالای کیک و شمع‌ها */
+  z-index: 9999;
 }
 
 .balloon {
@@ -216,7 +216,6 @@ body {
   animation: stringWiggle 2s infinite ease-in-out;
 }
 
-/* بالا رفتن */
 @keyframes floatUp {
   0% {
     transform: translateX(0) translateY(0);
@@ -229,7 +228,6 @@ body {
   }
 }
 
-/* نخ تکون بخوره */
 @keyframes stringWiggle {
   0%, 100% {
     transform: translateX(-50%) rotate(0deg);
