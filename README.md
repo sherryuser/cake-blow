@@ -5,6 +5,7 @@
 ## Overview
 
 This Interactive Birthday Cake 🍰 project is a delightful web-based application hosted on GitHub Pages. Users can interactively add candles 🕯️ to a birthday cake and blow them out using their microphone, combining HTML, CSS, and JavaScript for a charming user experience.
+Balloons added to the project.
 
 ## Motivation
 

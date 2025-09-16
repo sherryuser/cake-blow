@@ -133,6 +133,7 @@ body {
   margin-left: -8px;
   z-index: 10;
 }
+
 .candle:before {
   content: "";
   position: absolute;
@@ -183,5 +184,55 @@ body {
   100% {
     transform: skewX(5deg);
     box-shadow: 0 0 10px rgba(255, 165, 0, 0.5), 0 0 20px rgba(255, 165, 0, 0.5), 0 0 60px rgba(255, 165, 0, 0.5), 0 0 80px rgba(255, 165, 0, 0.5);
+  }
+}
+
+.balloon-container {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.balloon {
+  position: absolute;
+  width: 40px;
+  height: 55px;
+  border-radius: 50%;
+  animation: floatUp var(--duration) linear forwards;
+}
+
+.string {
+  position: absolute;
+  bottom: -50px;
+  left: 50%;
+  width: 2px;
+  height: 50px;
+  background: #555;
+  transform: translateX(-50%);
+  animation: stringWiggle 2s infinite ease-in-out;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateX(0) translateY(0);
+  }
+  50% {
+    transform: translateX(var(--drift)) translateY(-50vh);
+  }
+  100% {
+    transform: translateX(0) translateY(-110vh);
+  }
+}
+
+@keyframes stringWiggle {
+  0%, 100% {
+    transform: translateX(-50%) rotate(0deg);
+  }
+  50% {
+    transform: translateX(-50%) rotate(10deg);
   }
 }
