@@ -47,7 +47,7 @@ body {
 
       .candle-count-display {
         text-align: center;
-        margin-top: 50px;
+        margin-top: 20px;
         margin-bottom: 20px;
         font-family: 'Arial', sans-serif;
         font-size: 20px;
@@ -58,8 +58,11 @@ body {
         box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
         width: fit-content;
         margin-left: auto;
+        position: relative;
+        z-index: 50;
         margin-right: auto;
         border: 2px solid #553C13;
+  
       }
 
       .candle-count-display span {
@@ -280,4 +283,11 @@ body {
           opacity: 1;
           transform: translateX(-50%) scale(1) rotate(0deg);
         }
+
       }
+
+    @media (max-width: 600px) {
+  .cake {
+    top: 70%;
+  }
+}
