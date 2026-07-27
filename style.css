@@ -1,5 +1,5 @@
 body {
-  background-color: #333;
+  background-color: #ffb2f7;
 }
 
 .candle-count-display {
@@ -8,7 +8,7 @@ body {
   margin-bottom: 20px;
   font-family: 'Arial', sans-serif;
   font-size: 20px;
-  color: #6A4B18;
+  color: #8fbde3;
   background-color: #F0E4D0;
   padding: 10px;
   border-radius: 10px;
@@ -21,7 +21,7 @@ body {
 
 .candle-count-display span {
   font-weight: bold;
-  color: #AD030F;
+  color: #8fbde3;
 }
 
 .cake {
@@ -55,7 +55,7 @@ body {
   width: 250px;
   height: 100px;
   border-radius: 50%;
-  background-color: #553c13;
+  background-color:#932699;
   box-shadow: 0 2px 0px #6a4b18, 0 4px 0px #33240b, 0 6px 0px #32230b, 0 8px 0px #31230b, 0 10px 0px #30220b, 0 12px 0px #2f220b, 0 14px 0px #2f210a, 0 16px 0px #2e200a, 0 18px 0px #2d200a, 0 20px 0px #2c1f0a, 0 22px 0px #2b1f0a, 0 24px 0px #2a1e09, 0 26px 0px #2a1d09, 0 28px 0px #291d09, 0 30px 0px #281c09;
 }
 
@@ -124,7 +124,7 @@ body {
 }
 
 .candle {
-  background-color: #7B020B;
+  background-color: #2a4173;
   width: 12px;
   height: 35px;
   border-radius: 6px/3px;
@@ -141,7 +141,7 @@ body {
   width: 12px;
   height: 6px;
   border-radius: 50%;
-  background-color: #ad030f;
+  background-color: #485a82;
 }
 
 .candle.out .flame {
